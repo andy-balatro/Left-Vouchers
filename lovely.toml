@@ -1,0 +1,23 @@
+[manifest]
+version = "1.0.0"
+priority = 0
+
+# Append the mod to the end of the game's main.lua. By then Game, Card, CardArea and Controller
+# are defined, so the mod can wrap them. left_vouchers.lua goes first: it defines the
+# LeftVouchers table settings.lua uses.
+[[patches]]
+[patches.copy]
+target = "main.lua"
+position = "append"
+sources = ["left_vouchers.lua", "settings.lua"]
+
+# Add the mod's tab to the settings menu, the way Cartomancer adds its own.
+[[patches]]
+[patches.pattern]
+target = "functions/UI_definitions.lua"
+match_indent = true
+position = "before"
+pattern = '''local t = create_UIBox_generic_options({back_func = 'options',contents = {create_tabs('''
+payload = '''
+if LeftVouchers and LeftVouchers.add_settings_tab then LeftVouchers.add_settings_tab(tabs) end
+'''
