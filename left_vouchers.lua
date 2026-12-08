@@ -89,7 +89,9 @@ do
   end
 
   -- A tooltip centred on a voucher near the top or bottom runs out of the window. Its height is
-  -- only known once it's made, so it's made again, moved back in.
+  -- only known once it's made, so it's made again, moved back in. Removing a tooltip also
+  -- removes the objects in its definition (its name's and badge's text), so the new one is made
+  -- from scratch: one made from the old definition would crash the game.
   local function hover(card)
     Card.hover(card)
     local popup = card.children.h_popup
@@ -100,6 +102,9 @@ do
     if shift == 0 then return end
     popup:remove()
     card.children.h_popup = nil
+    card.ability_UIBox_table = card:generate_UIBox_ability_table()
+    card.config.h_popup = G.UIDEF.card_h_popup(card)
+    card.config.h_popup_config = card:align_h_popup()
     card.config.h_popup_config.offset.y = shift
     Node.hover(card)
   end
