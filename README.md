@@ -8,7 +8,7 @@ A [Lovely](https://github.com/ethangreen-dev/lovely-injector) mod for Balatro th
 - It pairs with [Left Tags](https://github.com/andy-balatro/Left-Tags), which stacks skip tags up the same edge from the bottom. When the vouchers would run into the tags, they overlap to fit.
 - Saved runs keep the vouchers in the order you got them.
 
-The vouchers show by default. Hide and show them with **F9**, or with the checkbox in the **Left Vouchers** tab of the game's settings (Options → Settings). The shortcut can be changed there too: click it, press the keys, and let go. Esc clears it. Both are saved in `config/left-vouchers.jkr` in the game's save folder.
+The vouchers show by default. Hide and show them with **F9**, or with the checkbox on the **Left Vouchers** page of the game's settings (Options → Settings → **Andy's Mods**, the tab Andy's mods share). The shortcut can be changed there too: click it, press the keys, and let go. Esc clears it. Both are saved in `config/left-vouchers.jkr` in the game's save folder.
 
 The layout is made for a 16:9 window. In narrower windows the vouchers get cut off at the left edge.
 

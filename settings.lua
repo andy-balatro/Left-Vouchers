@@ -1,7 +1,7 @@
--- The mod's settings, in a "Left Vouchers" tab of the game's settings menu: whether the vouchers
--- show, and a shortcut that shows and hides them. A shortcut is a set of keys held together,
--- like Cartomancer's: click its button, press the keys, and letting go of one saves it. Escape
--- clears it.
+-- The mod's settings, on the "Left Vouchers" page of the settings menu's "Andy's Mods" tab:
+-- whether the vouchers show, and a shortcut that shows and hides them. A shortcut is a set of
+-- keys held together, like Cartomancer's: click its button, press the keys, and letting go of one
+-- saves it. Escape clears it.
 
 do
   local SETTINGS_FILE = "config/left-vouchers.jkr"
@@ -181,8 +181,9 @@ do
     } }
   end
 
-  -- lovely.toml adds the tab to the game's settings menu.
+  -- lovely.toml adds the page to the "Andy's Mods" tab of the game's settings menu (see
+  -- andys_mods.lua).
   function LeftVouchers.add_settings_tab(tabs)
-    tabs[#tabs + 1] = { label = "Left Vouchers", tab_definition_function = settings_tab_contents }
+    AndysMods.add_page(tabs, { key = "left_vouchers", label = "Left Vouchers", contents = settings_tab_contents })
   end
 end
