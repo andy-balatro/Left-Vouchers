@@ -26,3 +26,9 @@ New-Item -ItemType Junction -Path "$env:APPDATA\Balatro\Mods\Left-Vouchers" -Tar
 ```
 
 To check what got injected, look at `%AppData%\Balatro\Mods\lovely\dump\main.lua`. Errors go to `Mods\lovely\log`.
+
+## Credits
+
+The idea came from **0spice**, who asked in chat whether there was a mod that shows the vouchers on the game screen. **jojohnst** suggested putting them on the left, above the tags.
+
+![0spice and jojohnst suggesting the mod in Twitch chat](docs/credits-chat.png)
